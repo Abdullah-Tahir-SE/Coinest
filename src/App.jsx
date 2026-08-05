@@ -24,8 +24,8 @@ function App() {
 
         {/* Main Content Wrapper Offset by Sidebar Width (margin-left: 145px) */}
         <div className="flex-1 ml-[145px] flex flex-col bg-white rounded-[22px] shadow-sm border border-[#E2E8D5] p-3.5 md:p-4 justify-between h-auto">
-          {/* Main Content Area */}
-          <div className="flex-1 h-auto">
+          {/* Main Content Area with Page Transition Animation */}
+          <div key={activeTab} className="flex-1 h-auto animate-fadeIn animate-slideUp">
             {activeTab === 'transfer' ? (
               <TransferPage onNavigateToPayment={() => setActiveTab('payments')} />
             ) : activeTab === 'transactions' ? (

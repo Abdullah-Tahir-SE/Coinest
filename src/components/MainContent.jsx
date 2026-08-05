@@ -90,12 +90,13 @@ const MainContent = ({ onNavigateToTransfer }) => {
       </header>
 
       {/* Main Grid Section */}
-      <div className="flex flex-1 flex-col justify-between gap-3 min-h-0">
+      <div className="flex flex-1 flex-col justify-between gap-3 min-h-0 animate-fadeIn">
         
         {/* Top Cards Row */}
         <div className="grid grid-cols-12 gap-3 shrink-0">
           {/* Main Balance Card */}
-          <div className="col-span-3 bg-[#1E4841] rounded-[18px] p-3.5 text-white flex flex-col justify-between shadow-2xs relative overflow-hidden h-[122px]">
+          <div className="col-span-3 bg-[#1E4841] rounded-[18px] p-3.5 text-white flex flex-col justify-between shadow-2xs relative overflow-hidden h-[122px] transition-all duration-300 hover:shadow-xl hover:shadow-[#1E4841]/25 hover:-translate-y-1 group">
+            <div className="absolute -right-6 -bottom-6 w-24 h-24 bg-white/5 rounded-full blur-xl group-hover:scale-150 transition-transform duration-500"></div>
             <div className="flex justify-between items-start">
               <div className="grid grid-cols-2 gap-0.5 w-3.5 h-3.5">
                 <span className="w-1.2 h-1.2 bg-[#BBF49C] rounded-[1px]"></span>
@@ -103,7 +104,7 @@ const MainContent = ({ onNavigateToTransfer }) => {
                 <span className="w-1.2 h-1.2 bg-[#BBF49C] rounded-[1px]"></span>
                 <span className="w-1.2 h-1.2 bg-[#BBF49C] rounded-[1px]"></span>
               </div>
-              <Wifi size={15} className="text-white/70" />
+              <Wifi size={15} className="text-white/70 animate-pulse" />
             </div>
             <div>
               <h3 className="text-white/90 text-[10.5px] font-medium leading-none mb-1">Andrew Forbist</h3>
@@ -131,12 +132,12 @@ const MainContent = ({ onNavigateToTransfer }) => {
               { title: 'Total Expense', amount: '$43,000', percentage: '-1.78%', isPositive: false, icon: ArrowDownRight },
               { title: 'Total Savings', amount: '$56,000', percentage: '+1.24%', isPositive: true, icon: Wallet },
             ].map((stat, idx) => (
-              <div key={idx} className="bg-white rounded-[18px] p-3.5 border border-[#EAEFE0] flex flex-col justify-between h-full">
+              <div key={idx} className="bg-white rounded-[18px] p-3.5 border border-[#EAEFE0] flex flex-col justify-between h-full transition-all duration-300 hover:shadow-md hover:border-[#1E4841]/30 hover:-translate-y-1 cursor-pointer">
                 <div className="flex justify-between items-start">
-                  <div className={`w-7.5 h-7.5 rounded-full flex items-center justify-center ${stat.isPositive ? 'bg-[#EBF0E4] text-[#1E4841]' : 'bg-[#FDF2F2] text-[#E54D4D]'}`}>
+                  <div className={`w-7.5 h-7.5 rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 ${stat.isPositive ? 'bg-[#EBF0E4] text-[#1E4841]' : 'bg-[#FDF2F2] text-[#E54D4D]'}`}>
                     <stat.icon size={14} />
                   </div>
-                  <MoreVertical size={14} className="text-[#999] cursor-pointer hover:text-[#1E4841]" />
+                  <MoreVertical size={14} className="text-[#999] cursor-pointer hover:text-[#1E4841] transition-colors" />
                 </div>
                 <div>
                   <div className={`inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-full text-[9px] font-bold mb-1 ${stat.isPositive ? 'bg-[#EBF0E4] text-[#1E4841]' : 'bg-[#FDF2F2] text-[#E54D4D]'}`}>
